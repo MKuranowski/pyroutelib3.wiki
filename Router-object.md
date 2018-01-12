@@ -29,7 +29,9 @@ There are two arguments, one required, one optional:
 ### Methods
 
 - **Router.distance(node_1, node_2)**:
-  Returns distance between node_1 and node_2 in degrees.
+  Returns distance between node_1 and node_2 in ~~degrees~~ kilometers, using haversine formula.
+
+  *Changed in 0.8: calculate distance using haversine formula instad of pythagorean calculation*
 
 - **Router.nodeLatLon(node_id)**:
   Returns (lat, lon) tuple of position of given node_id.
