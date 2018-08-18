@@ -1,7 +1,7 @@
 pyroutelib3.TYPES
 =================
 
-This is a constant dictionary containing routing profiles.
+This is a _constant_ dictionary containing routing profiles.
 Each profile comes with default weights and access tags.
 
 
@@ -30,7 +30,26 @@ Please also note that some tag values are changed using `pyroutelib3.Router().eq
 `access` is a list of access tags to check before adding a way to the graph, in ascending priority. Only values `no` or `private` can forbid using a way.
 
 
-### Modifing profiles
+### Modifying default profiles
 
-It is possible to change existing profile or create your own one,
-you just have to assign a proper dictonary to `pyroutelib3.TYPES[<profile name>]` (i.e. `pyroutelib3.TYPES["car"]`)
+It is possible to change existing profile, just change the corresponding dictionary to `pyroutelib3.TYPES[<profile name>]` (i.e. `pyroutelib3.TYPES["car"]`) to your needs.
+
+
+### Adding your own profiles
+
+You can provide a dict (instead of string) for a transport type when initializing Router/Datastore.
+
+If done as such, the profile dict has to have an additional key: `"name"`.
+It's required for tags like `oneway:<transport_name>` or `type=restriction:<transport_name>`.
+
+Example dict that could be passed when initializing Datastore:
+```python
+{
+  "weights": {
+        primary": 0.05, "secondary": 0.15, "tertiary": 0.3, "unclassified": 1,
+        "residential": 1, "track": 1.5, "service": 1, "bridleway": 5, "path": 1.5
+  },
+  "name": "horse",
+  "access": ["access", "horse"]
+}
+```
