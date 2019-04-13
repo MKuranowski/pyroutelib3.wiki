@@ -46,6 +46,6 @@ All methods from [Datastore](https://github.com/MKuranowski/pyroutelib3/wiki/Dat
   Returns (status, node_ids_list) tuple as a result of routing between start_node_id and end_node_id.
 
   There are four possible statuses:
-  `success`, `no_route`, `no_such_node`, `gave_up`
+  `success`, `no_route`, `gave_up`
 
   If status is different than `success`, the node_ids_list is an empty array.
