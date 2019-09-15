@@ -25,14 +25,16 @@ There are three arguments, one required, two optional:
   
   If using auto-download, you can define how long, in days, how long a tile will be stored in `tilescache/` before downloading new data.
 
-  If you **always** want to download new tiles, give this argument value `0`,
-
+  If you **always** want to download new tiles, give this argument value `0`,  
   And if you **never** want to download new tiles, give this argument value `math.inf`/`float("inf")`.
 
-
+- **storage_class** (optional):
+  
+  A class to be used to store routing data. Defaults to dict.
+  Can be used for huge graphs and little RAM with libraries like [dictondisk](https://pypi.org/project/dictondisk/)
 
 ```python
-  Datastore = pyroutelib3.Datastore(transport, localfile, expire_data)
+  Datastore = pyroutelib3.Datastore(transport, localfile, expire_data, storage_class)
 ```
 
 ### Attributes
