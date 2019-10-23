@@ -23,7 +23,7 @@ There are three arguments, one required, two optional:
 
 - **expire_data** (optional):
   
-  If using auto-download, you can define how long, in days, how long a tile will be stored in `tilescache/` before downloading new data.
+  If using auto-download, you can define how long, in days, a tile will be stored in `tilescache/` before downloading new data.
 
   If you **always** want to download new tiles, give this argument value `0`,  
   And if you **never** want to download new tiles, give this argument value `math.inf`/`float("inf")`.
