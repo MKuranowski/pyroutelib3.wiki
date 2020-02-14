@@ -16,10 +16,15 @@ There are three arguments, one required, two optional:
 
 - **localfile** (optional):
   
-  Accepts a file-like object with [OSM XML](https://wiki.openstreetmap.org/wiki/OSM_XML) with routing data, or
-  a path-like/string with path to such OSM XML file.
+  Accepts a file-like object with OSM data, or a path-like/string with path to such OSM file.  
+  This file can contain [OSM XML](https://wiki.openstreetmap.org/wiki/OSM_XML), OSM GZ, OSM BZ2 or OSM PBF data.  
+  However, for data formats different then OSM XML, the *localfileType* has to be provided.
 
   If its logical value is `False` (or parameter is omitted), data will be stored in tiles in `tilescache/` directory.
+
+- **localfileType** (optional):
+  
+  Used to denote localFiles in formats different then OSM XML. Only values `xml`, `gz`, `bz2` and `pbf` are accepted.
 
 - **expire_data** (optional):
   
