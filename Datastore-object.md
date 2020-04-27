@@ -80,7 +80,7 @@ There are three arguments, one required, two optional:
   The transport type name (for use in e.g. `oneway:<transport>` tags)
 
 - **Datastore.type**:
-  The profile dictionary, as passed on inint, or copied from pyroutelib3.TYPES.
+  The profile dictionary, as passed on init, or copied from pyroutelib3.TYPES.
 
 ### Methods
 
