@@ -46,7 +46,7 @@ Example dict that could be passed when initializing Datastore:
 ```python
 {
   "weights": {
-        primary": 0.05, "secondary": 0.15, "tertiary": 0.3, "unclassified": 1,
+        "primary": 0.05, "secondary": 0.15, "tertiary": 0.3, "unclassified": 1,
         "residential": 1, "track": 1.5, "service": 1, "bridleway": 5, "path": 1.5
   },
   "name": "horse",
