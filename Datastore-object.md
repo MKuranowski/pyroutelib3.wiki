@@ -1,11 +1,10 @@
 pyroutelib3.Datastore()
 =======================
 
-This is an object representing a routing graph.
-It is also responsible for parsing informations in an OSM file.
+Object representing a routing graph.
 
 
-### Initialising
+### Initializing
 
 There are three arguments, one required, two optional:
 
@@ -26,89 +25,81 @@ There are three arguments, one required, two optional:
   
   Used to denote localFiles in formats different then OSM XML. Only values `xml`, `gz`, `bz2` and `pbf` are accepted.
 
-- **expire_data** (optional):
+- **expireData** (optional):
   
   If using auto-download, you can define how long, in days, a tile will be stored in `tilescache/` before downloading new data.
 
   If you **always** want to download new tiles, give this argument value `0`,  
   And if you **never** want to download new tiles, give this argument value `math.inf`/`float("inf")`.
 
-- **storage_class** (optional):
+- **distFunction** (optional):
   
-  A class to be used to store routing data. Defaults to dict.
-  Can be used for huge graphs and little RAM with libraries like [dictondisk](https://pypi.org/project/dictondisk/)
+  A distance function (`((float, float), (float, float)) -> float`) for calculating the distance between two nodes. Defaults to using Haversine formula for on-Earth calculations. See pyroutelib3.distHaversine and pyroutelib3.distEuclidian.
 
 ```python
-  Datastore = pyroutelib3.Datastore(transport, localfile, expire_data, storage_class)
+  Datastore = pyroutelib3.Datastore(transport, localfile, localfileType, expireData, _, distFunction)
 ```
 
 ### Attributes
 
-- **Datastore.routing**:
-  A dictonary containg information about connections between nodes.
-
-  Its structure looks like this: `{from_node: {to_node: cost, ⋅⋅⋅}, ⋅⋅⋅}`
-
 - **Datastore.rnodes**:
-  A dictionary containg node positions.
+  A dictionary containing node positions.
 
   The structure is `{node_id: (latitude, longitude), ⋅⋅⋅}`
 
+- **Datastore.routing**:
+  A dictionary containing information about connections between nodes.
+
+  Its structure looks like this: `{from_node: {to_node: cost, ⋅⋅⋅}, ⋅⋅⋅}`
 
 - **Datastore.mandatoryMoves**:
   A dictionary with info about only_* turn restrictions.
 
-  Each item's key is a string in form `node1_id,node2_id`, which when traversed, can only be followed by corresponding item's value.
+  Each item's is a pair of "activating" nodes (`node1_id, node2_id`), which when traversed, can only be followed by corresponding item's value.
 
-  The structure is `{"node1_id,node2_id": [node3_id, ⋅⋅⋅], ⋅⋅⋅}`
+  The structure is `{(node1_id, node2_id): [node3_id, ⋅⋅⋅], ⋅⋅⋅}`
 
 - **Datastore.forbiddenMoves**:
-  A set of combinations of moves forbidden by no_* turn restrictions.
+  A dictionary with info about no_* turn restrictions.
+  Keys represent last 3 nodes of a restricted move for faster checks, and the corresponding values is the full forbidden nodes.
 
-  Its structure: `{"node1_id,node2_id,node3_id,⋅⋅⋅", ⋅⋅⋅}`
+  Its structure: `{(node-3_id, node-2_id, node-1_id): [node1_id, ⋅⋅⋅], ⋅⋅⋅}`
 
-- **Datastore.tiles**:
-  A set of tileIDs downloaded from OSM. Empty if localFile is used.
-
-- **Datastore.expire_data**:
-  If using auto tile download, any tile older then amount of **seconds** defined by this attribute will be re-downloaded.
-
-- **Datastore.localFile**:
-  A boolean if local file was used to load data.
+- **Datastore.distance**:
+  The distance function used to calculate distance between 2 nodes.
 
 - **Datastore.transport**:
   The transport type name (for use in e.g. `oneway:<transport>` tags)
 
 - **Datastore.type**:
   The profile dictionary, as passed on init, or copied from pyroutelib3.TYPES.
+  See <https://github.com/MKuranowski/pyroutelib3/wiki/Types-dict> for more info.
+
+- **Datastore.localFile**:
+  A boolean if local file was used to load data.
+
+- **Datastore.tiles**:
+  A set of downloaded tiles (`int, int` tuples).
+
+- **Datastore.expireData**:
+  If using auto tile download, any tile older then amount of **seconds** defined by this attribute will be re-downloaded.
 
 ### Methods
 
 - **Datastore.getArea(lat, lon)**:
   Loads data in tile around lat, lon. If localFile is used or tile is already loaded, does nothing.
 
-- **Datastore.parseOsmFile(file)**:
-  
-  Returns 3 OrderedDicts with data from *file*: First with nodes, 2nd with ways and 3rd with relations.
+- **Datastore.loadOsm(osm_file, osm_file_format)**:
+  Loads data from an OSM file located at filename into the Datastore's memory.
+  *osm_file* can be either a file-like object, a path-like object or a string (containing path to OSM file).
 
-  *File* can be either a file-like object, a path-like object or a string (containing path to OSM XML file).
-  
-  Only ways with highway=* or railway=* will be returned, as well as only turn restrictions are included.
+  The *osm_file_format* defines the format of the osm data. Has to be one of (`"xml"`, `"gz"`, `"bz2"`, `"pbf"`). Defaults to xml.
 
-  This list should look like this:
-  `{ElementId: {"tags": {(key: value pairs)}, (other attributes)}}, ⋅⋅⋅}`.
+- **Datastore.storeWay(way, knownNodes)**:
+  Check if way can be routed, and if so store routing information about this way. Returns a bool if the way was actually stored.
 
-  Each way will have attribute `"nd"` with list of IDs nodes, and each relation will have an attribute `"member"`, a list of each member's attributes.
-
-- **Datastore.loadOsm(file)**:
-  Loads data from OSM XML file located at filename into the Datastore's memory.
-  *File* can be either a file-like object, a path-like object or a string (containing path to OSM XML file).
-
-- **Datastore.storeWay(wayId, tags, nodes)**:
-  Check if way can be routed, and if so store routing information about this way.
-
-- **Datastore.storeRestriction(relId, restrictionType, members)**:
-  Store information about turn restriction, if it applies to current transport type.
+- **Datastore.storeRestriction(rel, usedWays)**:
+  Store information about turn restriction, if it applies to current transport type. Returns a bool if the way was stored.
 
 - **Datastore.equivalent(tag)**:
   Simplify a bunch of tags to nearly-equivalent ones. Most of them are left unchanged, except for:
@@ -129,12 +120,6 @@ There are three arguments, one required, two optional:
 
 - **Datastore.nodeLatLon(nodeId)**:
   Return (latitude, longitude) of given nodeId.
-
-- **Datastore.distance((lat1, lon1), (lat2, lon2))**:
-  
-  Calculate distance in kilometers using [Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula).
-
-  Accepts two arguments, each one is a tuple (latitude, longitude).
 
 - **Datastore.report()**:
   Print loaded nodes and routes.
