@@ -18,7 +18,9 @@ Each profile comes with default weights and access tags.
 
 ### Profile Structure
 
-Each profile is a dictionary containing two keys: `weights` and `access`.
+Each profile is a dictionary containing three keys: `name`, `weights` and `access`.
+
+`name` is the name of the profile, used in keys like `oneway:<name>`.
 
 `weights` is another dictionary with the routing weights.
 Each key is a highway/railway tag value (i.e. primary, narrow_guage, rail) -
@@ -53,3 +55,8 @@ Example dict that could be passed when initializing Datastore:
   "access": ["access", "horse"]
 }
 ```
+
+pyroutelib3.TypeDescription
+===========================
+
+This is a [typing.TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict) that describes a single profile, purely for type-hinting. 
