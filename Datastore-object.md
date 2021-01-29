@@ -11,7 +11,7 @@ There are three arguments, one required, two optional:
 - **transport**:
   
   Accepts a string representing the name of default routing profile, or a dict defining costs/access keys to consider.
-  See more in [pyroutelib3.TYPES](https://github.com/MKuranowski/pyroutelib3/wiki/Types-dict) dictionary documentation.
+  See more in [pyroutelib3.TYPES](https://github.com/MKuranowski/pyroutelib3/wiki/Types) dictionary documentation.
 
 - **localfile** (optional):
   
@@ -73,7 +73,7 @@ There are three arguments, one required, two optional:
 
 - **Datastore.type**:
   The profile dictionary, as passed on init, or copied from pyroutelib3.TYPES.
-  See <https://github.com/MKuranowski/pyroutelib3/wiki/Types-dict> for more info.
+  See <https://github.com/MKuranowski/pyroutelib3/wiki/Types> for more info.
 
 - **Datastore.localFile**:
   A boolean if local file was used to load data.
