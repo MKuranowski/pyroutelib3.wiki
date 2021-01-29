@@ -34,7 +34,7 @@ There are three arguments, one required, two optional:
 
 - **distFunction** (optional):
   
-  A distance function (`((float, float), (float, float)) -> float`) for calculating the distance between two nodes. Defaults to using Haversine formula for on-Earth calculations. See pyroutelib3.distHaversine and pyroutelib3.distEuclidian.
+  A distance function (`((float, float), (float, float)) -> float`) for calculating the distance between two nodes. Defaults to using Haversine formula for on-Earth calculations. See [pyroutelib3.distHaversine and pyroutelib3.distEuclidian](https://github.com/MKuranowski/pyroutelib3/wiki/Other).
 
 ```python
   Datastore = pyroutelib3.Datastore(transport, localfile, localfileType, expireData, _, distFunction)
