@@ -6,7 +6,7 @@ Object representing a routing graph.
 
 ### Initializing
 
-There are three arguments, one required, two optional:
+These are all of the accepted arguments.
 
 - **transport**:
   
@@ -31,6 +31,9 @@ There are three arguments, one required, two optional:
 
   If you **always** want to download new tiles, give this argument value `0`,  
   And if you **never** want to download new tiles, give this argument value `math.inf`/`float("inf")`.
+
+- **ignoreDataErrs** (optional):
+  If set to true (the default) some of the issues with invalid turn restrictions will be ignored.
 
 - **distFunction** (optional):
   
